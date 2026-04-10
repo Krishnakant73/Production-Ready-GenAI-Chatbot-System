@@ -95,24 +95,22 @@ Google Gemini API
 Structured AI Response
    ↓
 UI Rendering
+```
 
-🧰 Tech Stack
-👨‍💻 Frontend / UI
-Streamlit
-⚙️ Backend
-Python 3.10+
-🤖 AI / LLM
-Google Gemini API
-📄 File Processing
-PyMuPDF → Resume PDF text extraction
-Pillow → Resume image handling
-🔐 Configuration / Utilities
-python-dotenv
-logging
-os / io / built-in utilities
-☁️ Deployment
-AWS EC2
-📂 Project Structure
+## 🧰 Tech Stack
+
+| Component | Technology |
+|-----------|------------|
+| 👨‍💻 Frontend / UI | Streamlit |
+| ⚙️ Backend | Python 3.10+ |
+| 🤖 AI / LLM | Google Gemini API |
+| 📄 File Processing | PyMuPDF (Resume PDF), Pillow (Resume Image) |
+| 🔐 Configuration | python-dotenv, logging, os/io utilities |
+| ☁️ Deployment | AWS EC2 |
+
+## 📂 Project Structure
+
+```
 career_advisor_bot/
 │
 ├── app.py
@@ -135,7 +133,11 @@ career_advisor_bot/
 │   └── logger.py
 │
 └── logs/
-🚀 How It Works
+```
+
+## 🚀 How It Works
+
+```
 User enters a career-related query
         ↓
 Prompt Manager builds a structured domain-specific prompt
@@ -147,8 +149,11 @@ Gemini Service sends request to Google Gemini API
 Response is generated and processed
         ↓
 Streamlit UI displays the final structured answer
+```
 
-📄 Resume PDF Workflow
+### 📄 Resume PDF Workflow
+
+```
 Upload Resume PDF
         ↓
 Resume Parser extracts text
@@ -158,7 +163,11 @@ Prompt Manager builds resume analysis prompt
 Gemini analyzes resume content
         ↓
 AI returns score + improvements + ATS suggestions
-🖼 Resume Image Workflow
+```
+
+### 🖼 Resume Image Workflow
+
+```
 Upload Resume Image
         ↓
 Image Analyzer processes uploaded file
@@ -166,145 +175,205 @@ Image Analyzer processes uploaded file
 Gemini multimodal model reviews resume design
         ↓
 AI returns layout + formatting + ATS suggestions
-⚙️ Installation & Setup
-1️⃣ Clone the Repository
+```
+## ⚙️ Installation & Setup
+
+### 1️⃣ Clone the Repository
+
+```bash
 git clone https://github.com/Krishnakant73/Production-Ready-GenAI-Chatbot-System.git
 cd ai-career-advisor-chatbot
-2️⃣ Create Virtual Environment
-🪟 Windows
+```
+
+### 2️⃣ Create Virtual Environment
+
+**🪟 Windows**
+```bash
 python -m venv venv
 venv\Scripts\activate
-🍎 macOS / 🐧 Linux
+```
+
+**🍎 macOS / 🐧 Linux**
+```bash
 python3 -m venv venv
 source venv/bin/activate
-3️⃣ Install Dependencies
+```
+
+### 3️⃣ Install Dependencies
+
+```bash
 pip install --upgrade pip
 pip install -r requirements.txt
-4️⃣ Configure Environment Variables
+```
 
-Create a .env file in the root directory:
+### 4️⃣ Configure Environment Variables
 
+Create a `.env` file in the root directory:
+
+```bash
 GEMINI_API_KEY=your_gemini_api_key_here
 GEMINI_MODEL=gemini-1.5-flash
 MAX_CHAT_HISTORY=8
+```
 
-⚠️ Important: Never commit your .env file to GitHub.
+> ⚠️ **Important:** Never commit your `.env` file to GitHub.
 
-5️⃣ Run the Application
+### 5️⃣ Run the Application
+
+```bash
 streamlit run app.py
+```
 
-Then open your browser:
+Then open your browser: **http://localhost:8501**
 
-http://localhost:8501
-💬 Example Questions You Can Ask
-How do I become a Data Scientist in 6 months?
-Compare Data Analyst vs Data Scientist
-What skills do I need for Machine Learning Engineer?
-Create a roadmap for becoming an AI Engineer
-Help me prepare for a Data Science interview
-Improve my LinkedIn summary
-Analyze my resume for ATS improvements
-☁️ AWS EC2 Deployment Guide
+---
+
+## 💬 Example Questions You Can Ask
+
+- How do I become a Data Scientist in 6 months?
+- Compare Data Analyst vs Data Scientist
+- What skills do I need for Machine Learning Engineer?
+- Create a roadmap for becoming an AI Engineer
+- Help me prepare for a Data Science interview
+- Improve my LinkedIn summary
+- Analyze my resume for ATS improvements
+
+---
+
+## ☁️ AWS EC2 Deployment Guide
 
 This project is designed to be deployment-ready on AWS EC2.
 
-🔹 Step 1: Launch EC2 Instance
-Choose Ubuntu
-Allow ports:
-22 → SSH
-8501 → Streamlit app
-🔹 Step 2: Connect to EC2
+### 🔹 Step 1: Launch EC2 Instance
+- Choose **Ubuntu**
+- Allow ports:
+  - `22` → SSH
+  - `8501` → Streamlit app
+
+### 🔹 Step 2: Connect to EC2
+```bash
 ssh -i your-key.pem ubuntu@your-ec2-public-ip
-🔹 Step 3: Install Python & Git
+```
+
+### 🔹 Step 3: Install Python & Git
+```bash
 sudo apt update
 sudo apt install python3-pip python3-venv git -y
-🔹 Step 4: Clone the Repository
+```
+
+### 🔹 Step 4: Clone the Repository
+```bash
 git clone https://github.com/Krishnakant73/Production-Ready-GenAI-Chatbot-System.git
 cd ai-career-advisor-chatbot
-🔹 Step 5: Create Virtual Environment
+```
+
+### 🔹 Step 5: Create Virtual Environment
+```bash
 python3 -m venv venv
 source venv/bin/activate
-🔹 Step 6: Install Requirements
+```
+
+### 🔹 Step 6: Install Requirements
+```bash
 pip install -r requirements.txt
-🔹 Step 7: Add .env File
+```
+
+### 🔹 Step 7: Add .env File
+```bash
 nano .env
+```
 
 Paste:
-
+```
 GEMINI_API_KEY=your_gemini_api_key_here
 GEMINI_MODEL=gemini-1.5-flash
 MAX_CHAT_HISTORY=8
+```
 
 Save and exit.
 
-🔹 Step 8: Run the App
+### 🔹 Step 8: Run the App
+```bash
 streamlit run app.py --server.port 8501 --server.address 0.0.0.0
-🔹 Step 9: Open in Browser
-http://your-ec2-public-ip:8501
-🧠 Prompt Engineering Strategy
+```
+
+### 🔹 Step 9: Open in Browser
+**http://your-ec2-public-ip:8501**
+
+---
+
+## 🧠 Prompt Engineering Strategy
 
 This project demonstrates advanced prompt engineering through:
 
-Structured system prompts
-Role-based AI instructions
-Career-specific response constraints
-Reusable prompt templates
-Multi-turn contextual conversations
-Resume-focused analysis prompts
-Interview / roadmap / LinkedIn specific prompts
+- Structured system prompts
+- Role-based AI instructions
+- Career-specific response constraints
+- Reusable prompt templates
+- Multi-turn contextual conversations
+- Resume-focused analysis prompts
+- Interview / roadmap / LinkedIn specific prompts
 
 This helps the chatbot produce relevant, practical, and domain-specific responses instead of generic AI output.
 
-🛡️ Security & Best Practices
+---
+
+## 🛡️ Security & Best Practices
 
 This project follows several production-grade engineering practices:
 
-✅ No hardcoded API keys
-✅ Environment variable based configuration
-✅ Modular architecture
-✅ Clean separation of concerns
-✅ Logging for debugging and monitoring
-✅ Session-based memory management
-✅ Reusable service layer
-✅ Error handling and fallback-friendly design
-📈 Future Improvements
+- ✅ No hardcoded API keys
+- ✅ Environment variable based configuration
+- ✅ Modular architecture
+- ✅ Clean separation of concerns
+- ✅ Logging for debugging and monitoring
+- ✅ Session-based memory management
+- ✅ Reusable service layer
+- ✅ Error handling and fallback-friendly design
+
+---
+
+## 📈 Future Improvements
 
 Here are some future upgrades planned for this project:
 
-🔹 RAG-based career knowledge base
-🔹 Resume-job description matching
-🔹 JSON structured output parsing
-🔹 Resume scoring engine
-🔹 Docker containerization
-🔹 CI/CD pipeline
-🔹 User authentication
-🔹 Chat export / report generation
-🔹 Deployment with Nginx + PM2 / Supervisor
-🔹 Cloud monitoring and analytics
-🎯 Ideal Use Cases
+- 🔹 RAG-based career knowledge base
+- 🔹 Resume-job description matching
+- 🔹 JSON structured output parsing
+- 🔹 Resume scoring engine
+- 🔹 Docker containerization
+- 🔹 CI/CD pipeline
+- 🔹 User authentication
+- 🔹 Chat export / report generation
+- 🔹 Deployment with Nginx + PM2 / Supervisor
+- 🔹 Cloud monitoring and analytics
+
+---
+
+## 🎯 Ideal Use Cases
 
 This chatbot is useful for:
 
-🎓 Students planning a tech career
-👨‍🎓 Freshers entering Data Science / AI fields
-💼 Job seekers improving resumes
-🧠 Learners building structured roadmaps
-🎤 Candidates preparing for interviews
-🔍 Users comparing technical roles
+- 🎓 Students planning a tech career
+- 👨‍🎓 Freshers entering Data Science / AI fields
+- 💼 Job seekers improving resumes
+- 🧠 Learners building structured roadmaps
+- 🎤 Candidates preparing for interviews
+- 🔍 Users comparing technical roles
 
+---
 
+## 👨‍💻 Author
 
+**Krishnakant Rajbhar**
 
-👨‍💻 Author
-
-Krishnakant Rajbhar
 Aspiring Data Scientist | AI Enthusiast | Python Learner
 
-🌟 Support
+## 🌟 Support
 
 If you found this project useful:
 
-⭐ Star this repository
-🍴 Fork it
-📢 Share it on LinkedIn
-💡 Use it in your learning journey
+- ⭐ Star this repository
+- 🍴 Fork it
+- 📢 Share it on LinkedIn
+- 💡 Use it in your learning journey
