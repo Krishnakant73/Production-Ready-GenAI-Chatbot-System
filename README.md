@@ -298,7 +298,7 @@ streamlit run app.py --server.port 8501 --server.address 0.0.0.0
 ```
 
 ### 🔹 Step 9: Open in Browser
-**http://your-ec2-public-ip:8501**
+**http://16.112.59.133:8501/**
 
 ---
 
