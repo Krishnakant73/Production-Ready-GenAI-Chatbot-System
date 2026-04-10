@@ -263,13 +263,30 @@ html, body, [class*="css"] {
     border-radius: 14px;
 }
 
-/* REMOVE RANDOM EMPTY BOXES / SPACERS */
-[data-testid="stVerticalBlock"] > div:empty {
+/* CAPTION TEXT WHITE */
+[data-testid="stCaption"] p,
+.stCaption,
+.stCaption p,
+.st-emotion-cache-16idsys p,
+.st-emotion-cache-16idsys,
+[data-testid="stMarkdownContainer"] small {
+    color: #ffffff !important;
+}
+
+/* REMOVE EMPTY BOX ABOVE CAREER CHAT - HIDE FIRST EMPTY DIV IN CLEAN-CARD */
+.clean-card > div[data-testid="stVerticalBlock"] > div:empty,
+.clean-card > div[data-testid="stVerticalBlock"] > div:first-child:empty,
+[data-testid="stTabs"] [data-baseweb="tab-panel"] > div > div:empty,
+[data-testid="stTabs"] [data-baseweb="tab-panel"] > div > div:first-child:empty {
     display: none !important;
 }
 
-div[data-testid="stSpacer"] {
-    display: none !important;
+/* TAB PANEL - REMOVE BACKGROUND BOX */
+[data-baseweb="tab-panel"] {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
 }
 
 /* HIDE FOOTER / HEADER BG */
@@ -358,13 +375,15 @@ tab1, tab2, tab3 = st.tabs([" Career Chat", " Resume PDF", " Resume Image"])
 # TAB 1: CAREER CHAT
 
 with tab1:
-    st.markdown('<div class="clean-card">', unsafe_allow_html=True)
-
     col1, col2 = st.columns([6, 1.3])
 
     with col1:
-        st.subheader(" Career Chat")
-        st.caption("Ask about careers, roadmap, interviews, resume, skills, or switching domains.")
+        st.markdown("""
+        <div class="career-chat-header">
+            <h3 style="color: white; margin-bottom: 0.3rem;">Career Chat</h3>
+            <p style="color: #ffffff; font-size: 0.9rem; opacity: 0.9; margin: 0;">Ask about careers, roadmap, interviews, resume, skills, or switching domains.</p>
+        </div>
+        """, unsafe_allow_html=True)
 
     with col2:
         st.markdown('<div class="small-btn">', unsafe_allow_html=True)
@@ -410,15 +429,16 @@ with tab1:
                     logger.error(f"Error generating response: {str(e)}")
                     st.error(" Something went wrong while generating the response.")
 
-    st.markdown('</div>', unsafe_allow_html=True)
-
 
 # TAB 2: RESUME PDF
 
 with tab2:
-    st.markdown('<div class="clean-card">', unsafe_allow_html=True)
-    st.subheader(" Resume PDF Analysis")
-    st.caption("Upload your resume PDF and get ATS score, missing skills, and resume improvement suggestions.")
+    st.markdown("""
+    <div style="margin-bottom: 1rem;">
+        <h3 style="color: white; margin-bottom: 0.3rem;">Resume PDF Analysis</h3>
+        <p style="color: #ffffff; font-size: 0.9rem; opacity: 0.9; margin: 0;">Upload your resume PDF and get ATS score, missing skills, and resume improvement suggestions.</p>
+    </div>
+    """, unsafe_allow_html=True)
 
     pdf_file = st.file_uploader(
         "Upload Resume PDF",
@@ -443,15 +463,16 @@ with tab2:
             logger.error(f"PDF analysis failed: {str(e)}")
             st.error(" Failed to analyze the PDF resume.")
 
-    st.markdown('</div>', unsafe_allow_html=True)
-
 
 # TAB 3: RESUME IMAGE
 
 with tab3:
-    st.markdown('<div class="clean-card">', unsafe_allow_html=True)
-    st.subheader(" Resume Image Analysis")
-    st.caption("Upload a resume screenshot or image and get layout, formatting, and ATS suggestions.")
+    st.markdown("""
+    <div style="margin-bottom: 1rem;">
+        <h3 style="color: white; margin-bottom: 0.3rem;">Resume Image Analysis</h3>
+        <p style="color: #ffffff; font-size: 0.9rem; opacity: 0.9; margin: 0;">Upload a resume screenshot or image and get layout, formatting, and ATS suggestions.</p>
+    </div>
+    """, unsafe_allow_html=True)
 
     image_file = st.file_uploader(
         "Upload Resume Image",
@@ -477,5 +498,3 @@ with tab3:
         except Exception as e:
             logger.error(f"Image analysis failed: {str(e)}")
             st.error(" Failed to analyze the uploaded resume image.")
-
-    st.markdown('</div>', unsafe_allow_html=True)

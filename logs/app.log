@@ -20,3 +20,34 @@
 2026-04-08 19:25:20 | INFO | services.memory_manager | Chat memory initialized
 2026-04-08 19:32:37 | INFO | career_advisor_bot | AI Career Advisor app started
 2026-04-08 19:32:37 | INFO | services.memory_manager | Chat memory initialized
+2026-04-10 11:09:58 | INFO | career_advisor_bot | AI Career Advisor app started
+2026-04-10 11:09:58 | INFO | services.memory_manager | Chat memory initialized
+2026-04-10 11:13:26 | INFO | career_advisor_bot | AI Career Advisor app started
+2026-04-10 11:13:26 | INFO | services.memory_manager | Chat memory initialized
+2026-04-10 11:13:48 | INFO | career_advisor_bot | AI Career Advisor app started
+2026-04-10 11:13:48 | INFO | services.memory_manager | Chat memory initialized
+2026-04-10 11:14:20 | INFO | career_advisor_bot | AI Career Advisor app started
+2026-04-10 11:14:20 | INFO | career_advisor_bot | AI Career Advisor app started
+2026-04-10 11:14:20 | INFO | career_advisor_bot | AI Career Advisor app started
+2026-04-10 11:14:20 | INFO | career_advisor_bot | AI Career Advisor app started
+2026-04-10 11:14:20 | INFO | services.memory_manager | Chat memory initialized
+2026-04-10 11:14:20 | INFO | services.memory_manager | Chat memory initialized
+2026-04-10 11:16:01 | INFO | career_advisor_bot | AI Career Advisor app started
+2026-04-10 11:16:01 | INFO | services.memory_manager | Chat memory initialized
+2026-04-10 11:24:54 | INFO | career_advisor_bot | AI Career Advisor app started
+2026-04-10 11:24:54 | INFO | services.memory_manager | Chat memory initialized
+2026-04-10 11:28:43 | INFO | career_advisor_bot | AI Career Advisor app started
+2026-04-10 11:28:43 | INFO | services.memory_manager | Chat memory initialized
+2026-04-10 11:38:47 | INFO | career_advisor_bot | AI Career Advisor app started
+2026-04-10 11:38:50 | INFO | career_advisor_bot | AI Career Advisor app started
+2026-04-10 11:38:50 | INFO | services.memory_manager | Chat memory initialized
+2026-04-10 11:40:42 | INFO | career_advisor_bot | AI Career Advisor app started
+2026-04-10 11:40:43 | INFO | services.memory_manager | Chat memory initialized
+2026-04-10 11:41:32 | INFO | career_advisor_bot | AI Career Advisor app started
+2026-04-10 11:41:32 | INFO | services.memory_manager | Added message to memory | role=user
+2026-04-10 11:41:32 | INFO | career_advisor_bot | User input received: hi
+2026-04-10 11:41:32 | INFO | services.memory_manager | Added message to memory | role=model
+2026-04-10 11:44:48 | INFO | career_advisor_bot | AI Career Advisor app started
+2026-04-10 11:44:48 | INFO | services.memory_manager | Chat memory initialized
+2026-04-10 11:45:06 | INFO | career_advisor_bot | AI Career Advisor app started
+2026-04-10 11:45:06 | INFO | services.memory_manager | Chat memory initialized
